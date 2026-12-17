@@ -56,3 +56,13 @@
 .genre-option{display:block;width:100%;border:0;background:transparent;text-align:left;font:inherit}
 .genre-option.selected{background:#eef4fc;color:var(--blue);font-weight:700}
 @media(max-width:760px){.tools select{background-position:right 9px center;padding-right:25px}}
+
+/* All filter menus share one custom dropdown style */
+.tools .genre-dropdown{min-width:120px}
+.tools .genre-dropdown summary{min-width:120px}
+.tools .genre-options{z-index:40}
+.genre-option{display:block;width:100%;border:0;background:transparent;text-align:left;font:inherit}
+.genre-option.selected{background:#eef4fc;color:var(--blue);font-weight:700}
+.export-jpg{display:block;width:100%;margin:34px 0 0;padding:18px 20px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.export-jpg:hover{filter:brightness(1.12)}
+@media(max-width:760px){.tools{grid-template-columns:repeat(3,minmax(0,1fr))}.tools .genre-dropdown{width:100%;min-width:0}.tools .genre-dropdown summary{width:100%;min-width:0}.export-jpg{margin-top:26px;padding:16px}}
