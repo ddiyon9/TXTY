@@ -85,3 +85,11 @@ footer{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
 .footer-logo{display:block;width:100%;max-width:520px;height:auto;object-fit:contain;filter:brightness(0) saturate(100%) invert(14%) sepia(88%) saturate(2300%) hue-rotate(199deg) brightness(88%)}
 footer span{display:block}
 @media(max-width:760px){.brand-inner{min-height:66px;padding:12px 16px;gap:10px}.brand-tagline{width:min(70vw,320px);max-height:38px}.brand-logo{width:min(24vw,105px);max-height:38px}.footer-brand-lockup{width:100%;gap:9px}.footer-logo{max-width:100%}}
+
+/* Compact horizontal footer brand lockup */
+footer{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:18px}
+.footer-brand-lockup{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;width:auto;max-width:360px}
+.footer-tagline{display:block;width:150px;max-width:150px;height:auto;max-height:34px;object-fit:contain;filter:brightness(0) saturate(100%) invert(14%) sepia(88%) saturate(2300%) hue-rotate(199deg) brightness(88%)}
+.footer-logo{display:block;width:88px;max-width:88px;height:auto;max-height:34px;object-fit:contain;filter:brightness(0) saturate(100%) invert(14%) sepia(88%) saturate(2300%) hue-rotate(199deg) brightness(88%)}
+footer span{margin-left:auto;text-align:right}
+@media(max-width:760px){footer{flex-direction:row;align-items:center;justify-content:space-between;gap:8px}.footer-brand-lockup{flex-direction:row;width:auto;gap:8px;max-width:68%}.footer-tagline{width:clamp(88px,27vw,140px);max-width:140px;max-height:26px}.footer-logo{width:clamp(52px,17vw,78px);max-width:78px;max-height:26px}footer span{font-size:10px;max-width:30%;margin-left:0;text-align:right}}
