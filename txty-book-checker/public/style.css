@@ -196,8 +196,8 @@ footer .footer-logo{
   width:auto!important;
   max-width:none!important;
   object-fit:contain!important;
-  filter:none!important;
   opacity:1!important;
+  filter:brightness(0) saturate(100%) invert(14%) sepia(88%) saturate(2300%) hue-rotate(199deg) brightness(88%)!important;
 }
 footer>span{display:block!important}
 @media(max-width:760px){
