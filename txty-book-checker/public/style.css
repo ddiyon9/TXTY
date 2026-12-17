@@ -102,10 +102,16 @@ footer{display:flex!important;flex-direction:row!important;align-items:center!im
 footer span{display:block!important;margin-left:auto!important;text-align:right!important;font-size:10px!important;letter-spacing:0!important}
 @media(max-width:760px){footer{display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important}.footer-brand-lockup{flex:0 1 155px!important;width:155px!important;max-width:155px!important}.footer-tagline{width:155px!important;max-width:155px!important;max-height:38px!important}footer span{max-width:42%!important;font-size:9px!important;text-align:right!important}}
 
-/* Footer brand lockup: half-height logos, side by side */
-footer{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
-.footer-brand-lockup{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;flex:0 1 auto!important;width:auto!important;max-width:none!important}
-.footer-tagline{display:block!important;width:auto!important;height:26px!important;max-height:26px!important;max-width:unset!important;object-fit:contain!important;filter:none!important}
-.footer-logo{display:block!important;width:auto!important;height:26px!important;max-height:26px!important;max-width:unset!important;object-fit:contain!important;filter:none!important}
-footer span{margin-left:auto!important;text-align:right!important;font-size:10px!important}
-@media(max-width:760px){footer{flex-direction:row!important;align-items:center!important;gap:8px!important}.footer-brand-lockup{flex-direction:row!important;gap:6px!important;max-width:none!important}.footer-tagline,.footer-logo{height:20px!important;max-height:20px!important;width:auto!important;max-width:unset!important}footer span{font-size:9px!important;max-width:38%!important}}
+
+/* Final footer lockup: compact, equal-height logos in one horizontal row */
+footer{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;padding:18px 0!important;margin-top:32px!important}
+.footer-brand-lockup{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;flex:0 1 auto!important;width:auto!important;max-width:none!important}
+.footer-tagline{display:block!important;width:auto!important;height:36px!important;max-height:36px!important;max-width:none!important;object-fit:contain!important;filter:none!important}
+.footer-logo{display:block!important;width:auto!important;height:36px!important;max-height:36px!important;max-width:none!important;object-fit:contain!important;filter:none!important}
+footer span{display:block!important;margin-left:auto!important;text-align:right!important;font-size:10px!important;letter-spacing:0!important}
+@media(max-width:760px){
+ footer{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;padding:14px 0!important}
+ .footer-brand-lockup{display:flex!important;flex-direction:row!important;align-items:center!important;gap:7px!important;max-width:70%!important}
+ .footer-tagline,.footer-logo{height:28px!important;max-height:28px!important;width:auto!important;max-width:none!important}
+ footer span{font-size:9px!important;max-width:30%!important;margin-left:0!important;text-align:right!important}
+}
