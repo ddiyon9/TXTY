@@ -66,3 +66,10 @@
 .export-jpg{display:block;width:100%;margin:34px 0 0;padding:18px 20px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
 .export-jpg:hover{filter:brightness(1.12)}
 @media(max-width:760px){.tools{grid-template-columns:repeat(3,minmax(0,1fr))}.tools .genre-dropdown{width:100%;min-width:0}.tools .genre-dropdown summary{width:100%;min-width:0}.export-jpg{margin-top:26px;padding:16px}}
+
+/* TXTY brand lockup */
+.brand-inner{justify-content:flex-start}
+.brand-tagline{display:block;width:min(440px,72vw);height:auto;max-height:52px;object-fit:contain;filter:brightness(0) invert(1)}
+footer{align-items:center;gap:24px;letter-spacing:0}
+.footer-brand{display:block;width:min(430px,58vw);height:auto;object-fit:contain}
+@media(max-width:760px){.brand-tagline{width:min(320px,75vw);max-height:40px}.footer-brand{width:min(330px,80vw)}footer{display:flex;flex-direction:column;align-items:flex-start;gap:8px}footer span{display:block}}
