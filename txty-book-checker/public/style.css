@@ -151,3 +151,18 @@ footer span{display:block!important;margin-left:auto!important;text-align:right!
 .footer-brand-lockup{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important;width:auto!important;max-width:none!important;}
 .footer-tagline,.footer-logo{display:block!important;height:36px!important;max-height:36px!important;width:auto!important;max-width:none!important;object-fit:contain!important;filter:none!important;}
 @media(max-width:760px){.footer-brand-lockup{gap:8px!important;max-width:100%!important}.footer-tagline,.footer-logo{height:28px!important;max-height:28px!important;width:auto!important;max-width:none!important}}
+
+/* Final correction: blue TXTY mark at half the previous rendered height. */
+.footer-logo{
+  display:block!important;
+  height:18px!important;
+  max-height:18px!important;
+  width:auto!important;
+  max-width:none!important;
+  object-fit:contain!important;
+  opacity:1!important;
+  filter:brightness(0) saturate(100%) invert(14%) sepia(88%) saturate(2300%) hue-rotate(199deg) brightness(88%)!important;
+}
+@media(max-width:760px){
+  .footer-logo{height:14px!important;max-height:14px!important;width:auto!important}
+}
