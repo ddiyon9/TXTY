@@ -166,3 +166,17 @@ footer span{display:block!important;margin-left:auto!important;text-align:right!
 @media(max-width:760px){
   .footer-logo{height:14px!important;max-height:14px!important;width:auto!important}
 }
+
+/* Footer TXTY mark: exact supplied blue artwork, no recoloring or opacity. */
+footer .footer-logo{
+  height:18px!important;
+  max-height:18px!important;
+  width:auto!important;
+  max-width:none!important;
+  object-fit:contain!important;
+  filter:none!important;
+  opacity:1!important;
+}
+@media(max-width:760px){
+  footer .footer-logo{height:14px!important;max-height:14px!important}
+}
