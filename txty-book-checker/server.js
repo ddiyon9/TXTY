@@ -75,7 +75,7 @@ app.get("/api/books", async (req,res) => {
     }
     const rows = parse(csv.replace(/^\uFEFF/,""), { columns:true, skip_empty_lines:true, relax_column_count:true, bom:true });
     const coverLookup = {"너의답장이되어줄게": "/covers/너의 답장이 되어 줄게.jpg", "금지된아파트": "/covers/금지된 아파트.jpg", "이상한몸들의사정": "/covers/이상한 몸들의 사정.jpg", "편지가게글월": "/covers/편지 가게 글월.jpg", "제": "/covers/제.jpg", "수상한한의원2": "/covers/수상한 한의원2.jpg", "허즈번즈": "/covers/허즈번즈.jpg", "사랑도복원이될까요": "/covers/사랑도 복원이 될까요.jpg", "익명연재": "/covers/익명연재.jpg", "엔딩을통과하는중": "/covers/엔딩을 통과하는 중.jpg", "아카식": "/covers/아카식.jpg", "편지쓰는여자": "/covers/편지 쓰는 여자.jpg", "수상한한의원1": "/covers/수상한 한의원1.jpg", "사라진아내가차려준밥상": "/covers/사라진 아내가 차려 준 밥상.jpg", "우리가사랑한거짓말": "/covers/우리가 사랑한 거짓말.jpg", "난기류": "/covers/난기류.jpg", "암행": "/covers/암행.jpg", "추리의민족": "/covers/추리의 민족.jpg", "모방소녀": "/covers/모방소녀.jpg", "남의타임슬립": "/covers/남의 타임슬립.jpg", "귀야옹씨의조그만상실에관하여": "/covers/귀야옹 씨의 조그만 상실에 관하여.jpg", "당신의잘린손": "/covers/당신의 잘린, 손.jpg", "호러만찬회": "/covers/호러만찬회.jpg", "겹쳐진도서관": "/covers/겹쳐진 도서관.jpg", "없던문": "/covers/없던 문.jpg", "배우자의죽음에관하여": "/covers/배우자의 죽음에 관하여.jpg", "수상한한의원": "/covers/수상한 한의원1.jpg"};
-    const normalizeTitle = s => String(s ?? "").normalize("NFC").toLowerCase().replace(/[\s\W_]+/gu, "");
+    const normalizeTitle = s => String(s ?? "").normalize("NFC").toLowerCase().replace(/[\s\p{P}\p{S}_]+/gu, "");
     const mapped = rows.map((r,i) => {
       const isbn = String(r.ISBN ?? "").trim();
       const title = String(r["제목"] ?? "").trim();
