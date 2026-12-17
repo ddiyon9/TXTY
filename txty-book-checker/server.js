@@ -90,7 +90,7 @@ app.get("/api/books", async (req,res) => {
         price: String(r["정가"] ?? "").trim(),
         isbn
       };
-    }).filter(b => b.title);
+    }).filter(b => b.title && b.title.trim() !== "??" && !String(b.date).includes("??"));
     res.set("Cache-Control","no-store").json({books:mapped, source:process.env.SHEET_CSV_URL ? "sheet":"csv"});
   } catch (e) {
     console.error(e);
