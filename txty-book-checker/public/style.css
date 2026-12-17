@@ -73,3 +73,15 @@
 footer{align-items:center;gap:24px;letter-spacing:0}
 .footer-brand{display:block;width:min(430px,58vw);height:auto;object-fit:contain}
 @media(max-width:760px){.brand-tagline{width:min(320px,75vw);max-height:40px}.footer-brand{width:min(330px,80vw)}footer{display:flex;flex-direction:column;align-items:flex-start;gap:8px}footer span{display:block}}
+
+/* Restore the white TXTY logo in the blue header */
+.brand-inner{justify-content:space-between}
+.brand-tagline{display:block;width:min(440px,68vw);height:auto;max-height:52px;object-fit:contain;filter:brightness(0) invert(1)}
+.brand-logo{display:block;width:150px;max-height:52px;object-fit:contain;filter:brightness(0) invert(1)}
+/* Blue brand lockup in the footer */
+footer{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.footer-brand-lockup{display:flex;flex-direction:column;align-items:flex-start;gap:12px;width:min(100%,520px)}
+.footer-tagline{display:block;width:100%;height:auto;object-fit:contain;filter:brightness(0) saturate(100%) invert(14%) sepia(88%) saturate(2300%) hue-rotate(199deg) brightness(88%)}
+.footer-logo{display:block;width:100%;max-width:520px;height:auto;object-fit:contain;filter:brightness(0) saturate(100%) invert(14%) sepia(88%) saturate(2300%) hue-rotate(199deg) brightness(88%)}
+footer span{display:block}
+@media(max-width:760px){.brand-inner{min-height:66px;padding:12px 16px;gap:10px}.brand-tagline{width:min(70vw,320px);max-height:38px}.brand-logo{width:min(24vw,105px);max-height:38px}.footer-brand-lockup{width:100%;gap:9px}.footer-logo{max-width:100%}}
