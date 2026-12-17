@@ -1,0 +1,23 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TXTY Admin</title><link rel="stylesheet" href="/style.css"><style>
+.admin-wrap{max-width:760px;margin:48px auto;padding:0 22px}.panel{border:1px solid var(--line);border-radius:16px;padding:24px;margin:18px 0}.panel h2{margin:0 0 18px;color:var(--blue)}.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:13px;font-weight:700}.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:12px;font:inherit}.field textarea{min-height:85px}.btn{border:0;background:var(--blue);color:white;border-radius:9px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}.btn.yellow{background:var(--yellow);color:#172238}.hidden{display:none!important}.note{font-size:13px;color:#748096;line-height:1.6}.login{max-width:420px;margin:10vh auto}.preview{width:100%;height:120px;object-fit:contain;background:var(--blue);border-radius:10px;padding:12px}
+</style></head><body><header class="brandbar"><div class="brand-inner"><div>TXTY ADMIN</div><img src="/tx ty-logo.png" class="brand-logo" onerror="this.src='/txty-logo.png'" alt="TXTY"></div></header>
+<main class="admin-wrap">
+<section id="login" class="panel login"><h1>관리자 로그인</h1><p class="note">관리자 암호를 입력해야 설정을 변경할 수 있습니다.</p><form id="login-form"><div class="field"><label for="password">관리자 암호</label><input id="password" type="password" autocomplete="current-password" required></div><button class="btn">로그인</button><p id="login-error" class="note"></p></form></section>
+<section id="dashboard" class="hidden">
+<div class="result-line"><span>사이트 설정 관리</span><button id="logout" class="text-button">로그아웃</button></div>
+<div class="panel"><h2>헤더 배너 편집</h2><div class="field"><label>배너 이미지</label><img id="banner-preview" class="preview" src="/txty-logo.png" alt="배너 미리보기"><input id="banner-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><small class="note">PNG/JPG/WEBP/GIF, 최대 5MB. 새 이미지를 올리면 기존 배너 대신 표시됩니다.</small></div>
+<div class="field"><label>배너 문구</label><input id="bannerTitle"></div><div class="field"><label>설명 문구</label><textarea id="bannerSubtitle"></textarea></div>
+<div class="field"><label>메인 컬러</label><input id="primary" type="color"></div><div class="field"><label>포인트 컬러</label><input id="accent" type="color"></div><div class="field"><label>보조 컬러</label><input id="secondary" type="color"></div>
+<button id="save" class="btn">변경사항 저장</button><p id="status" class="note"></p></div>
+<div class="panel"><h2>도서 목록 연결</h2><p class="note">도서 데이터는 연결된 Google 스프레드시트 CSV를 읽습니다. 시트의 열 이름은 출간일, 시리즈, 번호, 제목, 정가, ISBN이어야 합니다. 목록 자체는 시트에서 관리합니다.</p><a href="/" target="_blank">독자 페이지 열기 ↗</a></div>
+</section></main>
+<script>
+const $=s=>document.querySelector(s);
+async function api(url,opts={}){const r=await fetch(url,{...opts,headers:{...(opts.body instanceof FormData?{}:{"Content-Type":"application/json"}),...(opts.headers||{})}});let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.error||"요청 실패");return d}
+async function show(){const s=await api("/api/admin/session");$("#login").classList.toggle("hidden",s.authenticated);$("#dashboard").classList.toggle("hidden",!s.authenticated);if(s.authenticated)load()}
+async function load(){const s=await api("/api/settings");for(const k of ["bannerTitle","bannerSubtitle","primary","accent","secondary"])$("#"+k).value=s[k];$("#banner-preview").src=s.bannerImage||"/txty-logo.png"}
+$("#login-form").addEventListener("submit",async e=>{e.preventDefault();$("#login-error").textContent="";try{await api("/api/admin/login",{method:"POST",body:JSON.stringify({password:$("#password").value})});$("#password").value="";show()}catch(err){$("#login-error").textContent=err.message}});
+$("#banner-file").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;const fd=new FormData();fd.append("banner",f);try{const d=await api("/api/admin/banner",{method:"POST",body:fd});$("#banner-preview").src=d.bannerImage+"?t="+Date.now();$("#status").textContent="배너 이미지가 업로드되었습니다. 저장 버튼을 눌러 문구와 컬러도 반영하세요."}catch(err){$("#status").textContent=err.message}});
+$("#save").addEventListener("click",async()=>{try{const body={};for(const k of ["bannerTitle","bannerSubtitle","primary","accent","secondary"])body[k]=$("#"+k).value;await api("/api/admin/settings",{method:"PUT",body:JSON.stringify(body)});$("#status").textContent="저장했습니다. 독자 페이지에 변경사항이 반영됩니다."}catch(e){$("#status").textContent=e.message}});
+$("#logout").addEventListener("click",async()=>{await api("/api/admin/logout",{method:"POST"});show()});show();
+</script></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TXTY BOOK LOG</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header class="brandbar"><div class="brand-inner"><div id="banner-title">같이 읽고 싶은 이야기</div><img src="/txty-logo.png" alt="TXTY" class="brand-logo"></div></header>
+<main class="wrap">
+  <section class="intro">
+    <div><p class="eyebrow">TXTY READING ARCHIVE</p><h1>나의 독서 기록</h1><p id="banner-subtitle">텍스티의 책을 읽고, 나만의 독서 기록을 남겨보세요.</p></div>
+    <aside class="progress-card"><div class="progress-top"><span>내가 읽은 책</span><strong><b id="read-count">0</b><small> / <i id="total-count">0</i>권</small></strong></div><div class="progress-track"><span id="progress-fill"></span></div><div class="progress-foot"><span id="progress-percent">0%</span><span class="muted">이 기기에 자동 저장됩니다</span></div></aside>
+  </section>
+  <section class="toolbar">
+    <div class="filters"><button class="filter active" data-filter="all">전체 <b id="all-count">0</b></button><button class="filter" data-filter="unread">읽지 않음</button><button class="filter" data-filter="read">읽음</button></div>
+    <div class="tools"><input id="search" type="search" placeholder="도서명 검색"><select id="series"><option value="">모든 시리즈</option></select><details id="genre-dropdown" class="genre-dropdown"><summary>모든 장르</summary><div id="genre-options" class="genre-options"></div></details><select id="sort"><option value="new">최신 출간순</option><option value="old">오래된 출간순</option><option value="title">도서명순</option></select></div>
+  </section>
+  <div class="result-line"><span id="result-count">도서 목록을 불러오는 중</span><button id="reset" class="text-button">내 기록 초기화</button></div>
+  <section id="book-grid" class="book-grid" aria-live="polite"></section>
+  <footer>TXTY · YOUR READING RECORD <span>기록은 현재 사용 중인 브라우저에 저장됩니다.</span></footer>
+</main>
+<script src="/app.js"></script></body></html>
