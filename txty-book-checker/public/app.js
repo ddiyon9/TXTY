@@ -26,8 +26,8 @@ async function init(){
   const [br,sr]=await Promise.all([fetch("/api/books"),fetch("/api/settings")]);
   if(!br.ok||!sr.ok)throw new Error("load");
   const data=await br.json();books=data.books;settings=await sr.json();
-  $("#banner-title").textContent=settings.bannerTitle;$("#banner-subtitle").textContent=settings.bannerSubtitle;
-  if(settings.bannerImage) {const img=document.createElement("img");img.src=settings.bannerImage;img.alt="";img.className="brand-logo";$(".brand-logo").replaceWith(img);}
+  $("#banner-subtitle").textContent=settings.bannerSubtitle;
+
   for(const [key,val] of [["primary",settings.primary],["accent",settings.accent],["secondary",settings.secondary]])document.documentElement.style.setProperty("--"+({primary:"blue",accent:"yellow",secondary:"sky"}[key]),val);
   const genres=[...new Set(books.flatMap(b=>b.genres||[]))].sort((a,b)=>a.localeCompare(b,"ko"));
   $("#genre-options").innerHTML=`<button type="button" class="genre-option ${selectedGenre===""?"selected":""}" data-genre="">모든 장르</button>`+genres.map(g=>`<button type="button" class="genre-option ${selectedGenre===g?"selected":""}" data-genre="${esc(g)}">${esc(g)}</button>`).join("");
