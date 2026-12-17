@@ -11,7 +11,7 @@ function updateProgress(){
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function render(){
  const q=$("#search").value.trim().toLowerCase(),series=selectedSeries,sort=sortMode;
- let list=books.filter(b=>(filter==="all"||(filter==="read"&&saved[b.id])||(filter==="unread"&&!saved[b.id]))&&(!series||b.series===series)&&(!selectedGenre||(b.genres||[]).includes(selectedGenre))&&(!q||(b.title+" "+b.series+" "+b.isbn).toLowerCase().includes(q)));
+ let list=books.filter(b=>(filter==="all"||(filter==="read"&&saved[b.id])||(filter==="unread"&&!saved[b.id]))&&(series?b.series===series:(!selectedGenre||(b.genres||[]).includes(selectedGenre)))&&(!q||(b.title+" "+b.series+" "+b.isbn).toLowerCase().includes(q)));
  list.sort((a,b)=>sort==="title"?a.title.localeCompare(b.title,"ko"):sort==="old"?a.date.localeCompare(b.date):b.date.localeCompare(a.date));
  $("#result-count").textContent=`${list.length}권 표시 중`;
  $("#book-grid").innerHTML=list.length?list.map(b=>`<article class="book-card ${saved[b.id]?"is-read":""}">
